@@ -30,8 +30,8 @@ export function ContactSection({
             Entenda cada modalidade
           </h2>
           <p className="mt-3 max-w-md text-[13.5px] leading-relaxed text-foam/80">
-            Oito modalidades e dez provas previstas, entre esportes coletivos e individuais, no
-            Campus Itapetinga e em arenas da cidade.
+            Conheça o formato de cada prova, do futsal ao xadrez, e as regras que valem em quadra,
+            na areia e no tabuleiro.
           </p>
           <button type="button" onClick={() => {
           return d("modalidades");
@@ -41,10 +41,7 @@ export function ContactSection({
           </button>
         </div>
         <div>
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.16em] text-foam/60">
-              8 modalidades · 10 provas
-            </p>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
             <span className="rounded-[3px] border border-white/15 bg-white/10 px-2.5 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-foam/85">
               Programação 2026
             </span>

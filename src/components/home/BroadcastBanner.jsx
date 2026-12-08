@@ -1,7 +1,7 @@
 import { BROADCAST } from "../../data/constants";
-import { ExternalLink, Play } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
-// Faixa de transmissão: leva o visitante ao placar ao vivo dos jogos.
+// Faixa de transmissão: destaque da home para o placar ao vivo dos jogos.
 export function BroadcastBanner() {
   return (
     <section className="bg-wash pt-8 sm:pt-10">
@@ -10,24 +10,24 @@ export function BroadcastBanner() {
           href={BROADCAST.url}
           target="_blank"
           rel="noreferrer"
-          className="group flex flex-col gap-4 rounded-[6px] border border-sage bg-white px-5 py-4 shadow-soft transition-colors hover:border-jungle sm:flex-row sm:items-center sm:justify-between sm:px-6"
+          className="broadcast-highlight"
         >
-          <div className="flex items-center gap-7">
-            <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-[5px] bg-jungle text-white sm:flex">
-              <Play size={16} />
+          <div className="broadcast-highlight__main">
+            <span className="broadcast-highlight__badge">
+              <span className="broadcast-highlight__dot" />
+              Ao vivo
             </span>
             <div>
-              <p className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-field">
-                Transmissão dos jogos
-              </p>
-              <p className="mt-1 text-[14px] font-extrabold leading-tight text-jungle sm:text-[15px]">
-                Acompanhe o placar ao vivo em {BROADCAST.label}
+              <p className="broadcast-highlight__eyebrow">Transmissão dos jogos</p>
+              <p className="broadcast-highlight__title">
+                Acompanhe o placar em tempo real em{" "}
+                <span className="broadcast-highlight__url">{BROADCAST.label}</span>
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-jungle px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-white transition-colors group-hover:bg-field">
+          <span className="broadcast-highlight__cta">
             Assistir agora
-            <ExternalLink size={12} />
+            <ExternalLink size={14} />
           </span>
         </a>
       </div>

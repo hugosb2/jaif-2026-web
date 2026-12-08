@@ -1,6 +1,5 @@
-import { BROADCAST, OFFICIAL_SITE } from "../data/constants";
 import { SITE_TABS } from "../data/navigation";
-import { ArrowRight, ArrowUpRight, ExternalLink, Menu, Play, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import React from "react";
 export function SiteHeader({
   active: d,
@@ -62,14 +61,6 @@ export function SiteHeader({
                 {S.label}
               </button>;
         })}
-          <a href={BROADCAST.url} target="_blank" rel="noreferrer" className="ml-1 inline-flex items-center gap-1.5 rounded-[4px] border border-gold/60 px-3.5 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-gold-ink">
-            <Play size={12} />
-            Assistir
-          </a>
-          <a href={OFFICIAL_SITE.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-[4px] bg-red px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-white transition-colors hover:bg-red-deep">
-            Portal do IF Baiano
-            <ArrowUpRight size={13} />
-          </a>
         </nav>
         <button type="button" onClick={() => {
         return R(S => {
@@ -88,17 +79,6 @@ export function SiteHeader({
                 <ArrowRight size={15} className="text-white/30" />
               </button>;
       })}
-          <a href={BROADCAST.url} target="_blank" rel="noreferrer" className="mt-4 flex w-full items-center justify-between gap-2 rounded-[4px] border border-gold/50 px-4 py-3 text-[10px] font-extrabold uppercase tracking-[0.08em] text-gold transition-colors hover:bg-white/5">
-            <span className="inline-flex items-center gap-2">
-              <Play size={13} />
-              Assistir às partidas
-            </span>
-            <span className="text-[9px] font-bold text-foam/50">{BROADCAST.label}</span>
-          </a>
-          <a href={OFFICIAL_SITE.source} target="_blank" rel="noreferrer" className="btn-red mt-3 w-full">
-            Portal do IF Baiano
-            <ExternalLink size={14} />
-          </a>
         </nav> : null}
     </header>;
 }

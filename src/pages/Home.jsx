@@ -12,7 +12,6 @@ import { ModalitiesSection } from "../components/home/ModalitiesSection";
 import { ModalidadesPage } from "../components/home/ModalidadesPage";
 import { SchedulePreviewSection } from "../components/home/SchedulePreviewSection";
 import { DelegationsPreviewSection } from "../components/home/DelegationsPreviewSection";
-import { RulesSection } from "../components/home/RulesSection";
 import { ContactSection } from "../components/home/ContactSection";
 export function SiteApp() {
   const [d, v] = React.useState("visao");
@@ -48,7 +47,6 @@ export function OverviewPage({ onChange: d }) {
       <ModalitiesSection onChange={d} />
       <SchedulePreviewSection />
       <DelegationsPreviewSection />
-      <RulesSection onChange={d} />
       <ContactSection onChange={d} />
     </Fragment>
   );

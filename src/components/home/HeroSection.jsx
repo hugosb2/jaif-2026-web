@@ -40,8 +40,8 @@ export function HeroSection({ onChange: d }) {
                 2ª edição · Campus Itapetinga
               </h2>
               <p className="mt-3 text-[14px] leading-relaxed text-foam sm:text-[15px]">
-                Doze campi, oito modalidades e três dias de esporte, integração e protagonismo
-                estudantil no Instituto Federal Baiano.
+                Competição entre os campi, com protagonismo estudantil em cada disputa e uma
+                arquibancada inteira torcendo junto.
               </p>
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -90,12 +90,9 @@ export function HeroSection({ onChange: d }) {
                 alt="Atleta do IF Baiano disputando prova em pista de atletismo"
                 className="relative aspect-[4/5] w-full rounded-[24px] object-cover shadow-[0_40px_80px_-30px_rgba(3,31,5,0.9)]"
               />
-              <div className="absolute -left-4 bottom-8 rotate-[3deg] rounded-[5px] bg-gold px-4 py-2 shadow-[4px_4px_0_rgba(3,31,5,0.45)]">
-                <p className="text-[9px] font-extrabold uppercase tracking-[0.16em] text-gold-ink">
+              <div className="absolute -left-4 bottom-8 rotate-[3deg] rounded-[5px] bg-gold px-4 py-2.5 shadow-[4px_4px_0_rgba(3,31,5,0.45)]">
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-gold-ink">
                   Sede 2026
-                </p>
-                <p className="text-[12px] font-extrabold uppercase leading-tight text-gold-ink">
-                  Itapetinga · BA
                 </p>
               </div>
             </div>

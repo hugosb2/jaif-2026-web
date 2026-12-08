@@ -50,7 +50,7 @@ export const SCHEDULE_DAY_TABS = [
   {
     tab: "modalidades",
     title: "Modalidades",
-    hint: "Oito modalidades em cena",
+    hint: "Regras e formato de cada prova",
   },
 ];
 export const ADMIN_TABS = [

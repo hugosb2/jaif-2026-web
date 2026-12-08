@@ -26,15 +26,15 @@ export const STATS = [
 export const HIGHLIGHTS = [
   {
     title: "Esporte",
-    text: "Futsal, futevôlei, baleado, vôlei de areia, vôlei de quadra, basquete 3x3, xadrez e dominó.",
+    text: "Quadra, areia e tabuleiro: esportes coletivos e individuais disputados em alto nível.",
   },
   {
     title: "Integração",
-    text: "Doze campi reunidos em três dias de convivência entre estudantes de toda a Bahia.",
+    text: "Estudantes de toda a Bahia convivendo e competindo juntos ao longo dos jogos.",
   },
   {
     title: "Protagonismo",
-    text: "Jogos organizados por e para os estudantes, com protagonismo acadêmico em cada disputa.",
+    text: "Jogos organizados por e para os estudantes, da preparação à premiação.",
   },
   {
     title: "Reconhecimento",
