@@ -166,7 +166,15 @@ export function ResultsSection({ onChange }) {
   }, []);
 
   const standings = data ? data.standings : [];
-  const matches = (data ? data.matches || [] : []).filter((match) => match.scoreA !== null && match.scoreA !== undefined && match.scoreB !== null && match.scoreB !== undefined);
+  const matches = (data ? data.matches || [] : []).filter(
+    (match) =>
+      match.woA === true ||
+      match.woB === true ||
+      (match.scoreA !== null &&
+        match.scoreA !== undefined &&
+        match.scoreB !== null &&
+        match.scoreB !== undefined)
+  );
   const medalTotal = standings.reduce((total, row) => total + row.total, 0);
   const goldTotal = standings.reduce((total, row) => total + row.gold, 0);
   const hasResults = standings.length > 0 || matches.length > 0;

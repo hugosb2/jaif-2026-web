@@ -29,9 +29,16 @@ function gameLabel(count) {
 }
 
 function ResultRow({ match: m }) {
-  const aWon = m.scoreA > m.scoreB;
-  const bWon = m.scoreB > m.scoreA;
-  const scoreLabel = m.teamA + " " + m.scoreA + " x " + m.scoreB + " " + m.teamB;
+  const woA = m.woA === true;
+  const woB = m.woB === true;
+  const aWon = woB || (!woA && m.scoreA > m.scoreB);
+  const bWon = woA || (!woB && m.scoreB > m.scoreA);
+  const scoreA = woA ? "WO" : m.scoreA;
+  const scoreB = woB ? "WO" : m.scoreB;
+  const scoreLabel =
+    woA || woB
+      ? m.teamA + " x " + m.teamB + " (WO)"
+      : m.teamA + " " + scoreA + " x " + scoreB + " " + m.teamB;
   return <div className="px-5 py-4">
       <div className="flex items-center justify-between gap-3">
         <span className="text-[11px] font-extrabold text-jungle">{m.time}</span>
@@ -45,13 +52,19 @@ function ResultRow({ match: m }) {
           {aWon ? <Check size={12} strokeWidth={3} className="shrink-0 text-field" aria-hidden="true" /> : null}
         </span>
         <div className="flex shrink-0 items-center gap-1.5 rounded-[5px] bg-ink px-2.5 py-1.5 text-white shadow-soft" title={scoreLabel}>
-          <span className="text-[22px] font-extrabold leading-none">
-            {m.scoreA}
-          </span>
-          <span className="text-[12px] font-bold text-mint" aria-hidden="true">×</span>
-          <span className="text-[22px] font-extrabold leading-none">
-            {m.scoreB}
-          </span>
+          {woA || woB ? (
+            <span className="text-[18px] font-extrabold leading-none">WO</span>
+          ) : (
+            <>
+              <span className="text-[22px] font-extrabold leading-none">
+                {scoreA}
+              </span>
+              <span className="text-[12px] font-bold text-mint" aria-hidden="true">×</span>
+              <span className="text-[22px] font-extrabold leading-none">
+                {scoreB}
+              </span>
+            </>
+          )}
         </div>
         <span title={m.teamB} className={"flex min-w-0 flex-1 items-center justify-start gap-1 text-left text-[12.5px] " + (bWon ? "font-extrabold text-jungle" : "font-semibold text-[#40543f]")}>
           {bWon ? <Check size={12} strokeWidth={3} className="shrink-0 text-field" aria-hidden="true" /> : null}

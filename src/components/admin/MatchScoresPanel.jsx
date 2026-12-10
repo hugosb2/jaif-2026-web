@@ -16,10 +16,30 @@ const STATUS_OPTIONS = [
 
 function draftFrom(match) {
   return {
-    scoreA: match.scoreA === null || match.scoreA === undefined ? "" : String(match.scoreA),
-    scoreB: match.scoreB === null || match.scoreB === undefined ? "" : String(match.scoreB),
+    scoreA:
+      match.woA === true
+        ? "WO"
+        : match.scoreA === null || match.scoreA === undefined
+          ? ""
+          : String(match.scoreA),
+    scoreB:
+      match.woB === true
+        ? "WO"
+        : match.scoreB === null || match.scoreB === undefined
+          ? ""
+          : String(match.scoreB),
     status: match.status,
   };
+}
+
+// Aceita número inteiro ou "WO" (a equipe não se apresentou).
+function parseScore(raw) {
+  const text = String(raw ?? "").trim().toUpperCase().replace(/[.\s/]/g, "");
+  if (text === "") return { empty: true };
+  if (text === "WO") return { wo: true };
+  const value = Number(text);
+  if (!Number.isInteger(value) || value < 0 || value > 999) return { invalid: true };
+  return { value };
 }
 
 export function MatchScoresPanel({ notify = () => {} }) {
@@ -102,7 +122,8 @@ export function MatchScoresPanel({ notify = () => {} }) {
 
   const shown = visible.slice(0, limit);
   const scored = visible.filter(
-    (match) => match.scoreA !== null && match.scoreB !== null
+    (match) =>
+      (match.scoreA !== null && match.scoreB !== null) || match.woA === true || match.woB === true
   ).length;
 
   function update(matchId, field, value) {
@@ -129,25 +150,29 @@ export function MatchScoresPanel({ notify = () => {} }) {
   async function save(match) {
     const draft = drafts[match.id];
     if (!draft || savingId !== null) return;
-    const rawA = String(draft.scoreA).trim();
-    const rawB = String(draft.scoreB).trim();
-    const scoreA = rawA === "" ? null : Number(rawA);
-    const scoreB = rawB === "" ? null : Number(rawB);
-    const invalid = (value) =>
-      value !== null && (!Number.isInteger(value) || value < 0 || value > 999);
+    const parsedA = parseScore(draft.scoreA);
+    const parsedB = parseScore(draft.scoreB);
+    const woA = parsedA.wo === true;
+    const woB = parsedB.wo === true;
+    const scoreA = woA || parsedA.empty || parsedA.wo ? null : parsedA.value;
+    const scoreB = woB || parsedB.empty || parsedB.wo ? null : parsedB.value;
 
     setError("");
-    if ((scoreA === null) !== (scoreB === null)) {
-      setError("Preencha os dois placares ou deixe os dois em branco.");
+    if (parsedA.invalid || parsedB.invalid) {
+      setError("Use um número inteiro de 0 a 999 ou WO.");
       return;
     }
-    if (invalid(scoreA) || invalid(scoreB)) {
-      setError("Os placares devem ser números inteiros entre 0 e 999.");
+    if (woA && woB) {
+      setError("Só uma equipe pode constar como WO.");
+      return;
+    }
+    if (!woA && !woB && (scoreA === null) !== (scoreB === null)) {
+      setError("Preencha os dois placares, deixe os dois em branco ou marque WO.");
       return;
     }
 
     let status = draft.status;
-    if (scoreA !== null && scoreB !== null && status === "scheduled") {
+    if ((woA || woB || (scoreA !== null && scoreB !== null)) && status === "scheduled") {
       status = "finished";
     }
 
@@ -155,12 +180,13 @@ export function MatchScoresPanel({ notify = () => {} }) {
     try {
       const payload = await request("/admin/matches/" + match.id, {
         method: "PATCH",
-        body: { scoreA, scoreB, status },
+        body: { scoreA, scoreB, woA, woB, status },
       });
       const updated = payload.match;
       setMatches((current) => current.map((item) => (item.id === match.id ? updated : item)));
       setDrafts((current) => ({ ...current, [match.id]: draftFrom(updated) }));
-      notify(scoreA === null ? "Placar removido." : "Placar atualizado.");
+      const semPlacar = scoreA === null && scoreB === null && !woA && !woB;
+      notify(semPlacar ? "Placar removido." : woA || woB ? "WO registrado." : "Placar atualizado.");
     } catch (reason) {
       const message = reason.details && reason.details.length
         ? reason.details.join(" ")
@@ -336,13 +362,13 @@ export function MatchScoresPanel({ notify = () => {} }) {
                       </span>
                       <input
                         aria-label={"Placar de " + match.teamA}
-                        type="number"
-                        min="0"
-                        max="999"
-                        inputMode="numeric"
+                        type="text"
+                        maxLength={4}
+                        inputMode="text"
+                        autoComplete="off"
                         value={draft.scoreA}
                         onChange={(event) => update(match.id, "scoreA", event.target.value)}
-                        placeholder="–"
+                        placeholder="– ou WO"
                         className="h-11 w-full rounded-[4px] border border-[#cfe0cc] bg-white px-2 text-center text-[16px] font-extrabold text-jungle outline-none transition-colors focus:border-field focus:ring-2 focus:ring-field/15"
                       />
                     </label>
@@ -352,13 +378,13 @@ export function MatchScoresPanel({ notify = () => {} }) {
                       </span>
                       <input
                         aria-label={"Placar de " + match.teamB}
-                        type="number"
-                        min="0"
-                        max="999"
-                        inputMode="numeric"
+                        type="text"
+                        maxLength={4}
+                        inputMode="text"
+                        autoComplete="off"
                         value={draft.scoreB}
                         onChange={(event) => update(match.id, "scoreB", event.target.value)}
-                        placeholder="–"
+                        placeholder="– ou WO"
                         className="h-11 w-full rounded-[4px] border border-[#cfe0cc] bg-white px-2 text-center text-[16px] font-extrabold text-jungle outline-none transition-colors focus:border-field focus:ring-2 focus:ring-field/15"
                       />
                     </label>
@@ -411,7 +437,9 @@ export function MatchScoresPanel({ notify = () => {} }) {
       <div className="mt-3 rounded-[4px] border border-[#d8e5d3] bg-[#f7fff6] p-3 text-[10px] leading-relaxed text-stone">
         Para publicar no site, a partida precisa estar como <strong className="font-extrabold text-jungle">Encerrada</strong> e
         com os dois placares preenchidos. Ao salvar um placar em partida agendada, a situação muda
-        automaticamente para Encerrada.
+        automaticamente para Encerrada. Em caso de <strong className="font-extrabold text-jungle">WO</strong>, digite
+        “WO” no placar da equipe que não se apresentou e deixe o outro em branco: a vitória vai para a
+        equipe presente e a partida é encerrada sozinha.
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-﻿import { cardStrong } from "../../data/constants";
+import { cardStrong } from "../../data/constants";
 import { request } from "../../lib/api";
 import { MatchScoresPanel } from "./MatchScoresPanel";
 import { LoaderCircle, Medal, RefreshCw } from "lucide-react";

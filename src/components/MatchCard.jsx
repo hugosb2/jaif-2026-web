@@ -1,12 +1,15 @@
 import { Clock, MapPin } from "lucide-react";
 
 export function MatchCard({ match, showScore = true }) {
+  const woA = match.woA === true;
+  const woB = match.woB === true;
   const hasScore =
     showScore &&
-    match.scoreA !== null &&
-    match.scoreA !== undefined &&
-    match.scoreB !== null &&
-    match.scoreB !== undefined;
+    ((woA || woB) ||
+      (match.scoreA !== null &&
+        match.scoreA !== undefined &&
+        match.scoreB !== null &&
+        match.scoreB !== undefined));
 
   if (match.ceremony) {
     return (
@@ -59,7 +62,7 @@ export function MatchCard({ match, showScore = true }) {
           <span className="text-[13px] font-extrabold text-jungle sm:text-[14px]">{match.teamA}</span>
           {hasScore ? (
             <span className="rounded-[3px] bg-ink px-2 py-0.5 text-[11px] font-extrabold text-white">
-              {match.scoreA} – {match.scoreB}
+              {woA || woB ? "WO" : match.scoreA + " – " + match.scoreB}
             </span>
           ) : (
             <span className="px-1 text-[11px] font-extrabold uppercase tracking-[0.08em] text-stone">
