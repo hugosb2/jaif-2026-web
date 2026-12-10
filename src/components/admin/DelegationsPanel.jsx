@@ -100,7 +100,7 @@ export function DelegationsPanel({
     }
   }
   async function ye(H) {
-    if (window.confirm("Excluir " + H.name + "? Medalhas e pódios vinculados também serão removidos.")) {
+    if (window.confirm("Excluir " + H.name + "?")) {
       xe(H.id);
       try {
         await request("/admin/campuses/" + H.id, {
@@ -200,7 +200,7 @@ export function DelegationsPanel({
           </div> : null}
         <p className="mt-3 text-[9.5px] leading-relaxed text-stone">
           Campi marcados como “Não participa” não aparecem na página pública de delegações. Medalhas
-          e pódios vinculados são removidos ao excluir um campus.
+          já cadastradas na programação continuam no histórico.
         </p>
       </form>
       </> : null}

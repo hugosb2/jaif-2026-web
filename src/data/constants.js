@@ -7,7 +7,7 @@ export const BROADCAST = {
 };
 export const STATS = [
   {
-    value: "3",
+    value: "2",
     label: "dias de jogos",
   },
   {
@@ -46,7 +46,7 @@ export const MODALITIES = [
     name: "Futsal",
     gender: "Masculino e Feminino",
     type: "Coletiva",
-    venue: "Local a definir",
+    venue: "Ginásio Poliesportivo de Itapetinga",
     image: "/modalidades/futsal.webp",
     description:
       "Dois tempos de 15 minutos, com cinco jogadores em quadra e até nove atletas por delegação. Provas masculina e feminina; semifinais e finais empatadas vão para os pênaltis.",
@@ -55,7 +55,7 @@ export const MODALITIES = [
     name: "Baleado",
     gender: "Misto",
     type: "Coletiva",
-    venue: "Local a definir",
+    venue: "IF Baiano - Campus Itapetinga e Centro Social Urbano (CSU)",
     image: "/modalidades/baleado.webp",
     description:
       "Jogo de equipe em três sets de 10 minutos, com 10 titulares em quadra — cinco do gênero masculino e cinco do feminino — e até dois reservas. Prova mista nesta edição.",
@@ -64,7 +64,7 @@ export const MODALITIES = [
     name: "Vôlei de Quadra",
     gender: "Misto",
     type: "Coletiva",
-    venue: "Local a definir",
+    venue: "Centro Social Urbano (CSU) e Ginásio Poliesportivo",
     image: "/modalidades/volei-quadra.webp",
     description:
       "Seis jogadores por equipe, em melhor de três sets (25, 25 e 15 pontos). Prova mista nesta edição, com até 11 atletas por delegação.",
@@ -73,7 +73,7 @@ export const MODALITIES = [
     name: "Basquete 3x3",
     gender: "Masculino",
     type: "Coletiva",
-    venue: "Local a definir",
+    venue: "Colégio Estadual Alfredo Dutra, CSU e Ginásio Poliesportivo",
     image: "/modalidades/basquete-3x3.webp",
     description:
       "Disputado em meia quadra, com três atletas em quadra e até quatro inscritos por delegação. A partida dura 10 minutos corridos ou termina ao alcançar 21 pontos. Prova masculina.",
@@ -82,7 +82,7 @@ export const MODALITIES = [
     name: "Vôlei de Areia",
     gender: "Masculino e Feminino",
     type: "Dupla",
-    venue: "Local a definir",
+    venue: "Praça da Lagoa e Ginásio Poliesportivo",
     image: "/modalidades/volei-praia.webp",
     description:
       "Duplas em quadra de areia, em melhor de três sets (21 e 15 pontos). Provas masculina e feminina, com até três atletas por delegação.",
@@ -91,7 +91,7 @@ export const MODALITIES = [
     name: "Futevôlei",
     gender: "Masculino",
     type: "Dupla",
-    venue: "Local a definir",
+    venue: "Praça da Lagoa",
     image: "/modalidades/futvolei.webp",
     description:
       "Duplas em quadra de areia, com dois titulares e até um reserva. Partidas em melhor de três sets (18 e 15 pontos). Prova masculina.",
@@ -100,7 +100,7 @@ export const MODALITIES = [
     name: "Dominó",
     gender: "Misto",
     type: "Dupla",
-    venue: "Local a definir",
+    venue: "IF Baiano - Campus Itapetinga",
     image: "/modalidades/domino.webp",
     description:
       "Disputa em duplas, em sistema de eliminatória, com melhor de três rodadas de 15 minutos. Prova mista nesta edição.",
@@ -109,7 +109,7 @@ export const MODALITIES = [
     name: "Xadrez",
     gender: "Misto",
     type: "Individual",
-    venue: "Local a definir",
+    venue: "IF Baiano - Campus Itapetinga",
     image: "/modalidades/xadrez.webp",
     description:
       "Partidas individuais na modalidade convencional, seguindo as regras oficiais da FIDE. Prova mista nesta edição.",
@@ -117,34 +117,32 @@ export const MODALITIES = [
 ];
 export const VENUES = [
   {
-    name: "Campus Itapetinga",
-    note: "Sede da edição 2026",
+    name: "Ginásio Poliesportivo de Itapetinga",
+    note: "Futsal, vôlei de praia e finais",
   },
   {
-    name: "9 de dezembro",
-    note: "Abertura e primeiras disputas",
+    name: "Centro Social Urbano (CSU)",
+    note: "Vôlei de quadra, baleado e basquete 3x3",
   },
   {
-    name: "10 de dezembro",
-    note: "Rodada completa de disputas",
+    name: "Praça da Lagoa",
+    note: "Vôlei de praia e futevôlei",
   },
   {
-    name: "11 de dezembro",
-    note: "Finais e premiação",
+    name: "Colégio Estadual Alfredo Dutra",
+    note: "Basquete 3x3",
   },
   {
-    name: "Arenas da cidade",
-    note: "Locais a divulgar",
+    name: "IF Baiano - Campus Itapetinga",
+    note: "Sede da edição · baleado e jogos de tabuleiro",
   },
 ];
-export const DAYS = ["09/12", "10/12", "11/12"];
+export const DAYS = ["10/12", "11/12"];
 export const DAY_LABELS = {
-  "09/12": "9 de dezembro",
   "10/12": "10 de dezembro",
   "11/12": "11 de dezembro",
 };
 export const INITIAL_MATCHES = {
-  "09/12": [],
   "10/12": [],
   "11/12": [],
 };

@@ -6,6 +6,7 @@ import { AdminSidebar } from "../components/AdminSidebar";
 import { Toast } from "../components/Toast";
 import { AdminOverviewPanel } from "../components/admin/AdminOverviewPanel";
 import { DelegationsPanel } from "../components/admin/DelegationsPanel";
+import { GalleryPanel } from "../components/admin/GalleryPanel";
 import { LogsPanel } from "../components/admin/LogsPanel";
 import { ResultsPanel } from "../components/admin/ResultsPanel";
 import { SchedulePanel } from "../components/admin/SchedulePanel";
@@ -94,6 +95,7 @@ export function AdminApp() {
           {E === "schedule" ? <SchedulePanel notify={z} /> : null}
           {E === "results" ? <ResultsPanel notify={z} /> : null}
           {E === "delegations" ? <DelegationsPanel notify={z} /> : null}
+          {E === "gallery" ? <GalleryPanel notify={z} /> : null}
           {E === "users" && d.role === "admin" ? (
             <UsersPanel notify={z} currentUser={d} onCurrentUserChange={v} />
           ) : null}

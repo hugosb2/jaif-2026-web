@@ -36,7 +36,7 @@ export function SiteFooter({
           <ul className="mt-4 space-y-2.5 text-[12px] text-foam/75">
             <li className="flex items-center gap-2">
               <CalendarDays size={13} className="text-gold" />
-              9, 10 e 11 de dezembro de 2026
+              10 e 11 de dezembro de 2026
             </li>
             <li className="flex items-center gap-2">
               <MapPin size={13} className="text-gold" />
@@ -52,18 +52,31 @@ export function SiteFooter({
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-if flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-foam/45">
-              Realização
+        <div className="container-if py-8">
+          <div className="flex flex-col items-center text-center lg:hidden">
+            <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="h-10 w-auto" />
+            <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="mt-5 h-11 w-auto" />
+            <img src="/si-branco.png" alt="Sistemas de Informação" className="mt-6 h-12 w-auto" />
+            <p className="mt-3 text-[11px] leading-relaxed text-foam/55">
+              <span className="block">Bacharelado em</span>
+              <span className="block">Sistemas de Informação</span>
+              <span className="block">Campus Itapetinga.</span>
             </p>
-            <div className="mt-3">
+          </div>
+          <div className="hidden items-center gap-8 lg:flex">
+            <div className="flex-1">
               <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="h-10 w-auto" />
             </div>
+            <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="h-12 w-auto" />
+            <div className="flex flex-1 items-center justify-end gap-4">
+              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-12 w-auto shrink-0" />
+              <p className="text-right text-[11px] leading-relaxed text-foam/55">
+                <span className="block">Bacharelado em</span>
+                <span className="block">Sistemas de Informação</span>
+                <span className="block">Campus Itapetinga.</span>
+              </p>
+            </div>
           </div>
-          <p className="max-w-xs text-[11px] leading-relaxed text-foam/55 sm:text-right">
-            Instituto Federal de Educação, Ciência e Tecnologia Baiano — Ministério da Educação.
-          </p>
         </div>
       </div>
       <div className="border-t border-white/10">

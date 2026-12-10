@@ -4,6 +4,7 @@ import {
   Medal as MedalIcon,
   Sparkles as SparklesIcon,
   ScrollText as ScrollTextIcon,
+  Images as ImagesIcon,
   Trophy as TrophyIcon,
   UserCog as UserCogIcon,
   Users as UsersIcon,
@@ -33,6 +34,10 @@ export const SITE_TABS = [
     id: "delegacoes",
     label: "Delegações",
   },
+  {
+    id: "galeria",
+    label: "Galeria",
+  },
 ];
 export const SITE_HIGHLIGHT_ICONS = [CalendarDaysIcon, MedalIcon, TrophyIcon, UsersIcon];
 export const SITE_HIGHLIGHT_FEATURE_ICONS = [TrophyIcon, UsersIcon, SparklesIcon, MedalIcon];
@@ -45,7 +50,7 @@ export const SCHEDULE_DAY_TABS = [
   {
     tab: "resultados",
     title: "Resultados",
-    hint: "Pódios e quadro de medalhas",
+    hint: "Placares e quadro de medalhas",
   },
   {
     tab: "modalidades",
@@ -76,6 +81,12 @@ export const ADMIN_TABS = [
     id: "delegations",
     label: "Delegações",
     icon: UsersIcon,
+    group: "more",
+  },
+  {
+    id: "gallery",
+    label: "Galeria",
+    icon: ImagesIcon,
     group: "more",
   },
   {
@@ -112,7 +123,13 @@ export const ADMIN_PAGE_META = {
     eyebrow: "Cadastro",
     title: "Resultados",
     description:
-      "Atualize o quadro de medalhas, registre os pódios e lance os placares das partidas.",
+      "Lance os placares das partidas: o quadro de medalhas é atualizado automaticamente.",
+  },
+  gallery: {
+    eyebrow: "Cadastro",
+    title: "Galeria",
+    description:
+      "Publique as fotos da edição e remova as imagens que não devem aparecer no site.",
   },
   delegations: {
     eyebrow: "Cadastro",
@@ -134,11 +151,6 @@ export const ADMIN_PAGE_META = {
   },
 };
 export const SCHEDULE_DAYS = [
-  {
-    id: "09/12",
-    label: "Qua · 09/12",
-    long: "Quarta-feira, 9 de dezembro de 2026",
-  },
   {
     id: "10/12",
     label: "Qui · 10/12",

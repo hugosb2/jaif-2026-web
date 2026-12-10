@@ -3,7 +3,7 @@ import { SCHEDULE_DAYS } from "../data/navigation";
 import { request } from "../lib/api";
 import { MatchCard } from "./MatchCard";
 import { ScheduleHeading } from "./ScheduleHeading";
-import { CalendarDays, Clock, LoaderCircle, SlidersHorizontal, Sparkles } from "lucide-react";
+import { CalendarDays, Clock, LoaderCircle, SlidersHorizontal } from "lucide-react";
 import React, { Fragment } from "react";
 
 const ALL = "all";
@@ -14,23 +14,6 @@ const PERIODS = [
   { id: "tarde", label: "Tarde" },
   { id: "noite", label: "Noite" },
 ];
-
-const DAY_AGENDA = {
-  "09/12": [
-    {
-      id: "credenciamento",
-      time: "17h às 20h",
-      title: "Credenciamento",
-      icon: CalendarDays,
-    },
-    {
-      id: "abertura",
-      time: "20h às 22h",
-      title: "Cerimônia de abertura",
-      icon: Sparkles,
-    },
-  ],
-};
 
 function periodOf(time) {
   const hour = Number.parseInt(String(time).slice(0, 2), 10);
@@ -75,52 +58,8 @@ function FilterChip({ active, label, onClick }) {
   );
 }
 
-function DayAgenda({ items }) {
-  return (
-    <div className="mt-6 overflow-hidden rounded-[5px] bg-white shadow-card">
-      <div className="h-1.5 bg-gold" />
-      <div className="p-5 sm:p-6">
-        <div className="flex items-start gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[5px] bg-mint text-jungle">
-            <CalendarDays size={22} />
-          </span>
-          <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-field">
-              Agenda do dia
-            </p>
-            <h2 className="mt-1 text-[18px] font-extrabold text-jungle">
-              Abertura do JAIF 2026
-            </h2>
-          </div>
-        </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {items.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.id}
-                className="flex items-start gap-3 rounded-[5px] border border-mint bg-[#f7fff6] p-4"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] bg-white text-field shadow-soft">
-                  <Icon size={18} />
-                </span>
-                <div>
-                  <p className="text-[12px] font-extrabold text-jungle">{item.time}</p>
-                  <p className="mt-0.5 text-[12px] font-semibold text-[#40543f]">
-                    {item.title}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function ScheduleSection() {
-  const [day, setDay] = React.useState("09/12");
+  const [day, setDay] = React.useState(SCHEDULE_DAYS[0].id);
   const [matchesByDay, setMatchesByDay] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
   const [sport, setSport] = React.useState(ALL);
@@ -134,23 +73,18 @@ export function ScheduleSection() {
         if (!alive) {
           return;
         }
-        const byDay = {
-          "09/12": [],
-          "10/12": [],
-          "11/12": [],
-        };
+        const byDay = {};
+        for (const entry of SCHEDULE_DAYS) {
+          byDay[entry.id] = [];
+        }
         for (const match of payload.matches) {
           if (byDay[match.day]) {
             byDay[match.day].push(match);
           }
         }
         setMatchesByDay(byDay);
-        const firstDay = SCHEDULE_DAYS.find(
-          (entry) => byDay[entry.id].length > 0 || (DAY_AGENDA[entry.id] || []).length > 0
-        );
-        setDay((current) =>
-          byDay[current]?.length || DAY_AGENDA[current] ? current : firstDay ? firstDay.id : current
-        );
+        const firstDay = SCHEDULE_DAYS.find((entry) => byDay[entry.id].length > 0);
+        setDay((current) => (byDay[current]?.length ? current : firstDay ? firstDay.id : current));
       })
       .catch(() => {
         if (alive) {
@@ -175,7 +109,6 @@ export function ScheduleSection() {
   const hasAnyMatch = Boolean(
     matchesByDay && Object.values(matchesByDay).some((list) => list.length > 0)
   );
-  const dayAgenda = DAY_AGENDA[day] || [];
 
   const sportCounts = React.useMemo(() => countBy(dayMatches, "sport"), [dayMatches]);
   const sports = React.useMemo(
@@ -282,13 +215,12 @@ export function ScheduleSection() {
             </div>
             <p className="text-[12px] text-stone">{dayInfo?.long}</p>
           </div>
-          {!loading && dayAgenda.length > 0 ? <DayAgenda items={dayAgenda} /> : null}
           {loading ? (
             <div className="mt-6 flex items-center justify-center rounded-[5px] bg-white py-16 shadow-soft">
               <LoaderCircle size={22} className="animate-spin text-field" />
             </div>
           ) : dayMatches.length === 0 ? (
-            dayAgenda.length > 0 ? null : hasAnyMatch ? (
+            hasAnyMatch ? (
               <div className="mt-6 overflow-hidden rounded-[5px] bg-white shadow-card">
                 <div className="h-1.5 bg-gold" />
                 <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
@@ -336,22 +268,16 @@ export function ScheduleSection() {
                     Acompanhar o portal
                   </a>
                 </div>
-                <div className="grid gap-px border-t border-mint bg-mint sm:grid-cols-3">
+                <div className="grid gap-px border-t border-mint bg-mint sm:grid-cols-2">
                   <div className="bg-[#f7fff6] p-5">
                     <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-field">
-                      Abertura
-                    </p>
-                    <p className="mt-1 text-[13px] font-bold text-jungle">9 de dezembro</p>
-                  </div>
-                  <div className="bg-[#f7fff6] p-5">
-                    <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-field">
-                      Disputas
+                      Classificatórias
                     </p>
                     <p className="mt-1 text-[13px] font-bold text-jungle">10 de dezembro</p>
                   </div>
                   <div className="bg-[#f7fff6] p-5">
                     <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-field">
-                      Finais
+                      Semifinais e finais
                     </p>
                     <p className="mt-1 text-[13px] font-bold text-jungle">11 de dezembro</p>
                   </div>

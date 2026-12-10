@@ -13,7 +13,7 @@ function createEmptyMatch() {
     phase: "",
     teamA: "",
     teamB: "",
-    venue: "Campus Itapetinga",
+    venue: "Ginásio Poliesportivo de Itapetinga",
     status: "scheduled",
     scoreA: "",
     scoreB: ""

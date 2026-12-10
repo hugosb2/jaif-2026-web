@@ -22,7 +22,7 @@ const ENTITY_LABELS = {
   match: "Partida",
   campus: "Delegação",
   standing: "Quadro de medalhas",
-  podium: "Pódio",
+  gallery: "Galeria",
   session: "Sessão",
 };
 

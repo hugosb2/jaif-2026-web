@@ -1,7 +1,7 @@
 import { cardSoft } from "../../data/constants";
 import { request } from "../../lib/api";
 import { MatchStatusBadge } from "../MatchStatusBadge";
-import { ArrowUpRight, CalendarDays as CalendarDaysIcon, Clock, LoaderCircle, Medal as MedalIcon, Plus, RefreshCw, Trophy as TrophyIcon, Users as UsersIcon } from "lucide-react";
+import { ArrowUpRight, CalendarDays as CalendarDaysIcon, Clock, Images as ImagesIcon, LoaderCircle, Medal as MedalIcon, Plus, RefreshCw, Trophy as TrophyIcon, Users as UsersIcon } from "lucide-react";
 import React from "react";
 export function AdminOverviewPanel({
   onNavigate: d
@@ -61,10 +61,10 @@ export function AdminOverviewPanel({
       hint: "ouro, prata e bronze",
       icon: MedalIcon
     }, {
-      label: "Pódios registrados",
-      value: M.podiums,
-      hint: "posições preenchidas",
-      icon: TrophyIcon
+      label: "Fotos na galeria",
+      value: M.gallery,
+      hint: "publicadas no site",
+      icon: ImagesIcon
     }];
   return <div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -141,8 +141,13 @@ export function AdminOverviewPanel({
           }, {
             id: "results",
             label: "Atualizar resultados",
-            text: "Placares, medalhas e pódios",
+            text: "Placares e quadro de medalhas",
             icon: TrophyIcon
+          }, {
+            id: "gallery",
+            label: "Publicar fotos",
+            text: "Galeria de imagens do evento",
+            icon: ImagesIcon
           }, {
             id: "delegations",
             label: "Gerenciar delegações",

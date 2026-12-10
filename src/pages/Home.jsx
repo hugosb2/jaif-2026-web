@@ -1,4 +1,5 @@
 import { DelegationsSection } from "../components/DelegationsSection";
+import { GallerySection } from "../components/GallerySection";
 import { ResultsSection } from "../components/ResultsSection";
 import { MapSection } from "../components/MapSection";
 import { ScheduleSection } from "../components/ScheduleSection";
@@ -12,6 +13,7 @@ import { ModalitiesSection } from "../components/home/ModalitiesSection";
 import { ModalidadesPage } from "../components/home/ModalidadesPage";
 import { SchedulePreviewSection } from "../components/home/SchedulePreviewSection";
 import { DelegationsPreviewSection } from "../components/home/DelegationsPreviewSection";
+import { GalleryPreviewSection } from "../components/home/GalleryPreviewSection";
 import { ContactSection } from "../components/home/ContactSection";
 export function SiteApp() {
   const [d, v] = React.useState("visao");
@@ -32,6 +34,7 @@ export function SiteApp() {
         {d === "resultados" ? <ResultsSection onChange={v} /> : null}
         {d === "modalidades" ? <ModalidadesPage onChange={v} /> : null}
         {d === "delegacoes" ? <DelegationsSection onChange={v} /> : null}
+        {d === "galeria" ? <GallerySection /> : null}
       </main>
       <SiteFooter onChange={v} />
     </div>
@@ -45,6 +48,7 @@ export function OverviewPage({ onChange: d }) {
       <HighlightsSection />
       <BroadcastBanner />
       <ModalitiesSection onChange={d} />
+      <GalleryPreviewSection onChange={d} />
       <SchedulePreviewSection />
       <DelegationsPreviewSection />
       <ContactSection onChange={d} />

@@ -69,7 +69,7 @@ export function HeroSection({ onChange: d }) {
             <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-foam">
               <span className="inline-flex items-center gap-1.5">
                 <CalendarDays size={13} />
-                9, 10 e 11 de dezembro
+                10 e 11 de dezembro
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin size={13} />

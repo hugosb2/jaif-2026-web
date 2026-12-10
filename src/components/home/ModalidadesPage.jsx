@@ -72,7 +72,7 @@ Campus Itapetinga
 <p className="mt-4 text-[13.5px] leading-relaxed text-[#fff5ed]">{f.description}</p>
 <p className="mt-4 flex items-start gap-2 text-[12px] text-[#ffdfcc]">
 <MapPin size={14} className="mt-0.5 shrink-0 text-gold" />
-{f.venue} — Campus Itapetinga
+{f.venue}
 </p>
 </div>
 </div>
