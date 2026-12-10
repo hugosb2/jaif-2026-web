@@ -152,6 +152,11 @@ export const ADMIN_PAGE_META = {
 };
 export const SCHEDULE_DAYS = [
   {
+    id: "09/12",
+    label: "Qua · 09/12",
+    long: "Quarta-feira, 9 de dezembro de 2026",
+  },
+  {
     id: "10/12",
     label: "Qui · 10/12",
     long: "Quinta-feira, 10 de dezembro de 2026",

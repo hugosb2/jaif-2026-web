@@ -7,8 +7,8 @@ export const BROADCAST = {
 };
 export const STATS = [
   {
-    value: "2",
-    label: "dias de jogos",
+    value: "3",
+    label: "dias de evento",
   },
   {
     value: "8",
@@ -137,12 +137,14 @@ export const VENUES = [
     note: "Sede da edição · baleado e jogos de tabuleiro",
   },
 ];
-export const DAYS = ["10/12", "11/12"];
+export const DAYS = ["09/12", "10/12", "11/12"];
 export const DAY_LABELS = {
+  "09/12": "9 de dezembro",
   "10/12": "10 de dezembro",
   "11/12": "11 de dezembro",
 };
 export const INITIAL_MATCHES = {
+  "09/12": [],
   "10/12": [],
   "11/12": [],
 };

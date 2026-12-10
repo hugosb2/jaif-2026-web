@@ -36,7 +36,7 @@ export function SiteFooter({
           <ul className="mt-4 space-y-2.5 text-[12px] text-foam/75">
             <li className="flex items-center gap-2">
               <CalendarDays size={13} className="text-gold" />
-              10 e 11 de dezembro de 2026
+              9, 10 e 11 de dezembro de 2026
             </li>
             <li className="flex items-center gap-2">
               <MapPin size={13} className="text-gold" />

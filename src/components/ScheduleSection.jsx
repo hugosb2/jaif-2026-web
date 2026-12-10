@@ -58,6 +58,8 @@ function FilterChip({ active, label, onClick }) {
   );
 }
 
+const OPENING_DAY = "09/12";
+
 export function ScheduleSection() {
   const [day, setDay] = React.useState(SCHEDULE_DAYS[0].id);
   const [matchesByDay, setMatchesByDay] = React.useState(null);
@@ -233,11 +235,12 @@ export function ScheduleSection() {
                         Edição 2026
                       </p>
                       <p className="mt-1 text-[18px] font-extrabold text-jungle">
-                        Sem partidas neste dia
+                        {day === OPENING_DAY ? "Credenciamento e abertura" : "Sem partidas neste dia"}
                       </p>
                       <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-[#40543f]">
-                        Não há partidas programadas para este dia. Consulte os outros dias
-                        para acompanhar os jogos já confirmados.
+                        {day === OPENING_DAY
+                          ? "Dia de chegada das delegações, credenciamento e cerimônia de abertura. As partidas começam em 10 de dezembro, às 07h30."
+                          : "Não há partidas programadas para este dia. Consulte os outros dias para acompanhar os jogos já confirmados."}
                       </p>
                     </div>
                   </div>
@@ -268,7 +271,13 @@ export function ScheduleSection() {
                     Acompanhar o portal
                   </a>
                 </div>
-                <div className="grid gap-px border-t border-mint bg-mint sm:grid-cols-2">
+                <div className="grid gap-px border-t border-mint bg-mint sm:grid-cols-3">
+                  <div className="bg-[#f7fff6] p-5">
+                    <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-field">
+                      Credenciamento e abertura
+                    </p>
+                    <p className="mt-1 text-[13px] font-bold text-jungle">9 de dezembro</p>
+                  </div>
                   <div className="bg-[#f7fff6] p-5">
                     <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-field">
                       Classificatórias
