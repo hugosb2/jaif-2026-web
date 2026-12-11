@@ -1,6 +1,7 @@
 import { cardStrong } from "../../data/constants";
 import { request } from "../../lib/api";
 import { MatchScoresPanel } from "./MatchScoresPanel";
+import { PodiumPanel } from "./PodiumPanel";
 import { LoaderCircle, Medal, RefreshCw } from "lucide-react";
 import React from "react";
 
@@ -159,7 +160,11 @@ export function ResultsPanel({ notify }) {
     <section>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex w-full flex-wrap rounded-[5px] border border-[#d8e5d3] bg-white p-1 sm:inline-flex sm:w-auto">
-          {[{ id: "medals", label: "Medalhas" }, { id: "scores", label: "Placares" }].map((item) => (
+          {[
+            { id: "medals", label: "Medalhas" },
+            { id: "scores", label: "Placares" },
+            { id: "podium", label: "Pódio por prova" },
+          ].map((item) => (
             <button key={item.id} type="button" onClick={() => setTab(item.id)} aria-pressed={tab === item.id} className={"flex h-10 flex-1 items-center justify-center rounded-[3px] px-3 text-[9.5px] font-extrabold uppercase tracking-[0.05em] transition-colors " + (tab === item.id ? "bg-jungle text-white" : "text-stone hover:text-jungle")}>
               {item.label}
             </button>
@@ -196,6 +201,8 @@ export function ResultsPanel({ notify }) {
       ) : null}
       {tab === "scores" ? (
         <MatchScoresPanel notify={notify} />
+      ) : tab === "podium" ? (
+        <PodiumPanel notify={notify} />
       ) : (
         <div className="mt-4">
           <div className="mb-4">

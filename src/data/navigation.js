@@ -123,7 +123,7 @@ export const ADMIN_PAGE_META = {
     eyebrow: "Cadastro",
     title: "Resultados",
     description:
-      "Lance os placares das partidas: o quadro de medalhas é atualizado automaticamente.",
+      "Lance os placares das partidas e defina o pódio de cada prova: o site é atualizado assim que você salva.",
   },
   gallery: {
     eyebrow: "Cadastro",

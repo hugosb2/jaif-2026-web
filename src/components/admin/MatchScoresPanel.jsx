@@ -162,10 +162,6 @@ export function MatchScoresPanel({ notify = () => {} }) {
       setError("Use um número inteiro de 0 a 999 ou WO.");
       return;
     }
-    if (woA && woB) {
-      setError("Só uma equipe pode constar como WO.");
-      return;
-    }
     if (!woA && !woB && (scoreA === null) !== (scoreB === null)) {
       setError("Preencha os dois placares, deixe os dois em branco ou marque WO.");
       return;
@@ -186,7 +182,15 @@ export function MatchScoresPanel({ notify = () => {} }) {
       setMatches((current) => current.map((item) => (item.id === match.id ? updated : item)));
       setDrafts((current) => ({ ...current, [match.id]: draftFrom(updated) }));
       const semPlacar = scoreA === null && scoreB === null && !woA && !woB;
-      notify(semPlacar ? "Placar removido." : woA || woB ? "WO registrado." : "Placar atualizado.");
+      notify(
+        semPlacar
+          ? "Placar removido."
+          : woA && woB
+            ? "WO duplo registrado: nenhuma equipe pontua e a prova fica sem medalha."
+            : woA || woB
+              ? "WO registrado."
+              : "Placar atualizado."
+      );
     } catch (reason) {
       const message = reason.details && reason.details.length
         ? reason.details.join(" ")
@@ -438,8 +442,9 @@ export function MatchScoresPanel({ notify = () => {} }) {
         Para publicar no site, a partida precisa estar como <strong className="font-extrabold text-jungle">Encerrada</strong> e
         com os dois placares preenchidos. Ao salvar um placar em partida agendada, a situação muda
         automaticamente para Encerrada. Em caso de <strong className="font-extrabold text-jungle">WO</strong>, digite
-        “WO” no placar da equipe que não se apresentou e deixe o outro em branco: a vitória vai para a
-        equipe presente e a partida é encerrada sozinha.
+        “WO” no placar da equipe que não se apresentou: a vitória vai para a equipe presente. Se{" "}
+        <strong className="font-extrabold text-jungle">as duas equipes</strong> levarem WO, digite WO nos dois campos —
+        ninguém pontua, as duas perdem e a prova fica sem medalha.
       </div>
     </div>
   );
